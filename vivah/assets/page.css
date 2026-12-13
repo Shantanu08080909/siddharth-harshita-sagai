@@ -1,0 +1,86 @@
+
+/* every string on this page is Devanagari: give the whole page the Hindi serif */
+.hero-copy h1, .hero-copy span, .hero-copy p,
+.blessing, .blessing span, .opening, .invitation h2,
+.invitation-side, .invitation-person-name, .invitation-lineage, .invitation-connector, .events-heading,
+.event-overlay h3, .event-meta, .event-meta span, .event-venue,
+.story-eyebrow, .story-subtitle, .story-title, .story-body,
+.rsvp-card h2, .rsvp-card p, .rsvp-card a.rsvp-open, .rsvp-contact,
+.social-hashtag, .social-hashtag-static, .countdown h2, .countdown-grid span,
+footer a, footer span {
+  font-family: 'Noto Serif Devanagari', 'Playfair Local', Georgia, serif !important;
+}
+.social-hashtag, .social-hashtag-static, .countdown-grid strong, footer a { font-family: 'Playfair Local', 'Noto Serif Devanagari', Georgia, serif !important; }
+/* Hindi-content additions on top of the ram-mandir template styles */
+
+/* keep sections visible; the template's own JS set these motion vars */
+.reveal { --motion-opacity: 1; --motion-y: 0px; --motion-scale: 1; }
+
+.invitation-side {
+  margin: 18px 0 0;
+  font-family: 'Jost Local', 'Noto Serif Devanagari', sans-serif;
+  font-size: 14px;
+  letter-spacing: .18em;
+  color: #a0742c;
+}
+.invitation-person-name {
+  font-family: 'Noto Serif Devanagari', Georgia, serif !important;
+  font-size: clamp(2rem, 3.4vw, 3.4rem) !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+}
+.invitation-lineage { font-size: clamp(1rem, 1.15vw, 1.2rem) !important; line-height: 1.7 !important; }
+.invitation-lineage p + p { margin-top: 6px; }
+.invitation-lineage b { font-weight: 400; color: #96682a; }
+.invitation-connector { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+
+.rsvp-card .rsvp-contact {
+  display: block;
+  margin-top: 14px;
+  font-family: 'Noto Serif Devanagari', Georgia, serif;
+  font-size: 14px;
+  color: #6d4a33;
+}
+.rsvp-card a.rsvp-open {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Jost Local', 'Noto Serif Devanagari', sans-serif !important;
+  letter-spacing: .03em;
+  font-size: 16px;
+}
+.rsvp-card .rsvp-open + .rsvp-contact { color: #6d4a33; }
+
+.event-overlay h3 { font-family: 'Noto Serif Devanagari', Georgia, serif; line-height: 1.35; }
+.event-meta { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+
+.story-eyebrow, .story-subtitle, .story-title { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+.story-body { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+
+.countdown h2 { font-family: 'Noto Serif Devanagari', Georgia, serif; }
+.countdown-grid strong { font-family: 'Playfair Local', 'Noto Serif Devanagari', Georgia, serif; }
+
+.social-hashtag-static { font-family: 'Playfair Local', 'Noto Serif Devanagari', Georgia, serif; }
+
+footer a, footer span { font-family: 'Noto Serif Devanagari', Georgia, serif; letter-spacing: .02em; }
+footer a { text-transform: none; }
+
+@media (max-width: 700px) {
+  .hero-copy span { font-size: 13px !important; letter-spacing: .16em !important; }
+  .hero-copy p { font-size: 11.5px !important; letter-spacing: .1em !important; }
+  .blessing, .blessing span { font-size: 14px; }
+  .invitation-person-name { font-size: clamp(1.6rem, 7vw, 2rem) !important; }
+  .invitation-lineage { font-size: clamp(.8rem, 3.2vw, .95rem) !important; }
+  .invitation-side { font-size: 11px; margin-top: 10px; }
+  .event-overlay h3 { font-size: clamp(24px, 7vw, 34px) !important; line-height: 1.3; }
+  .event-meta { font-size: 13px; }
+  .story-eyebrow { font-size: 20px !important; }
+  .story-subtitle { font-size: 26px !important; }
+  .story-title { font-size: clamp(30px, 9vw, 44px) !important; }
+  .rsvp-card h2 { font-size: clamp(24px, 7vw, 32px) !important; }
+  .countdown h2 { font-size: clamp(26px, 8vw, 40px) !important; }
+  .social-hashtag-static { font-size: clamp(20px, 6.4vw, 28px) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-fade-up { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
