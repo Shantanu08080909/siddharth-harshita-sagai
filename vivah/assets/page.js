@@ -36,6 +36,45 @@
     fades.forEach(show);
   }
 
+  // hero scroll motion (from the ram-mandir template): as the page scrolls,
+  // the names sink behind the temple spire and fade, while the temple and
+  // foliage drift a little. hero-layout.css caps the temple/foliage drift.
+  var heroScene = document.querySelector('.hero.scene');
+  var heroParts = heroScene
+    ? Array.prototype.slice.call(heroScene.querySelectorAll('[data-scroll-motion^="hero-"]'))
+    : [];
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var heroQueued = false;
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+  function heroMotion() {
+    heroQueued = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var progress = clamp01(y / (heroScene.offsetHeight || 1));
+    heroParts.forEach(function (el) {
+      var kind = el.getAttribute('data-scroll-motion');
+      if (reduceMotion.matches) {
+        el.style.setProperty('--motion-y', '0px');
+        el.style.setProperty('--motion-opacity', '1');
+        el.style.setProperty('--motion-scale', '1');
+        el.style.zIndex = '';
+        return;
+      }
+      var speed = kind === 'hero-copy' ? 0.92 : kind === 'hero-temple' ? 0.38 : 0.12;
+      el.style.setProperty('--motion-y', (y * speed) + 'px');
+      el.style.setProperty('--motion-opacity', kind === 'hero-copy' ? String(clamp01((1 - progress) / 0.14)) : '1');
+      el.style.setProperty('--motion-scale', kind === 'hero-temple' ? String(1 + progress * 0.025) : '1');
+      if (kind === 'hero-copy') el.style.zIndex = progress > 0.045 ? '1' : '4';
+    });
+  }
+  function queueHeroMotion() {
+    if (!heroQueued) { heroQueued = true; requestAnimationFrame(heroMotion); }
+  }
+  if (heroScene && heroParts.length) {
+    window.addEventListener('scroll', queueHeroMotion, { passive: true });
+    window.addEventListener('resize', queueHeroMotion);
+    heroMotion();
+  }
+
   // countdown to the wedding muhurat, 22 Feb 2027 2:00 PM IST
   var target = new Date('2027-02-22T14:00:00+05:30').getTime();
   var pad = function (n) { return String(Math.max(0, n)).padStart(2, '0'); };

@@ -84,3 +84,33 @@ footer a { text-transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .ls-fade-up { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
+
+/* Calligraphic names: Tillana (Indian Type Foundry, SIL OFL 1.1) */
+@font-face {
+  font-family: 'Tillana Local';
+  src: url('../all-invite/ram-mandir/resources/fonts/tillana-600.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+html[lang='hi'] .hero-copy h1,
+html[lang='hi'] .hero-copy > span,
+html[lang='hi'] .invitation-person-name {
+  font-family: 'Tillana Local', 'Noto Serif Devanagari', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html[lang='hi'] .hero-copy h1 {
+  font-size: clamp(48px, 6.6vw, 92px) !important;
+  line-height: 1.45 !important;
+}
+html[lang='hi'] .hero-copy > span {
+  font-size: clamp(24px, 2.4vw, 34px) !important;
+  margin: 10px 0 14px;
+}
+@media (max-width: 700px) {
+  html[lang='hi'] .hero-copy h1 { font-size: clamp(32px, 10.4vw, 46px) !important; }
+  html[lang='hi'] .hero-copy > span { font-size: 20px !important; margin: 2px 0 6px; }
+  html[lang='hi'] .invitation-person-name { font-size: clamp(30px, 9vw, 40px) !important; }
+}
