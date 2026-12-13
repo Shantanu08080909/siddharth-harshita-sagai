@@ -6,9 +6,13 @@
   function show(el) { el.classList.add('ls-fade-up-visible'); }
 
   // videos: attach the source and play only while the card is on screen
-  var videos = Array.prototype.slice.call(document.querySelectorAll('.event-video'));
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video.event-video'));
   function playVideo(v) {
-    if (!v.getAttribute('src')) v.setAttribute('src', v.dataset.src);
+    if (!v.getAttribute('src')) {
+      var src = v.getAttribute('data-src');
+      if (!src) return;
+      v.setAttribute('src', src);
+    }
     var p = v.play();
     if (p && p.catch) p.catch(function () {});
   }
@@ -106,7 +110,11 @@
   if (player) {
     var audio = player.querySelector('audio');
     player.querySelector('.music-play').addEventListener('click', function () {
-      if (audio.paused) { audio.play(); player.classList.add('playing'); }
+      if (audio.paused) {
+        var started = audio.play();
+        if (started && started.catch) started.catch(function () { player.classList.remove('playing'); });
+        player.classList.add('playing');
+      }
       else { audio.pause(); player.classList.remove('playing'); }
     });
   }

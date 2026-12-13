@@ -140,9 +140,92 @@ html[lang='hi'] .hero-copy > span {
   font-size: clamp(24px, 2.4vw, 34px) !important;
   margin: 10px 0 14px;
 }
+/* Story page: the closing paragraph sits inside the ivory arch. The box keeps
+   a fixed height so the photo frame stays on the temple spire. */
+.story.scene .story-panel-copy.story-closing,
+html[lang='hi'] .story.scene .story-panel-copy.story-closing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(620px, 56vw);
+  min-height: 330px;
+  margin: 540px auto 0;
+}
+.story.scene .story-closing .story-body,
+html[lang='hi'] .story.scene .story-closing .story-body {
+  margin: 0;
+  width: 100%;
+  color: #5a1a0e;
+  font-size: 26px;
+  line-height: 1.75;
+  white-space: normal;
+}
+@media (max-width: 700px) {
+  .story.scene .story-panel-copy.story-closing,
+  html[lang='hi'] .story.scene .story-panel-copy.story-closing {
+    width: min(300px, 76vw);
+    min-height: 228px;
+    margin-top: 165px;
+  }
+  .story.scene .story-closing .story-body,
+  html[lang='hi'] .story.scene .story-closing .story-body { font-size: 15.5px; line-height: 1.75; }
+}
+
+/* Family lists: maroon panel continuing the story artwork's border */
+.family.scene {
+  z-index: 1;
+  padding: clamp(52px, 7vw, 100px) 20px clamp(60px, 8vw, 110px);
+  background: radial-gradient(ellipse at 50% 0%, #6d1626 0%, #4a0f1c 55%, #3a0a15 100%);
+  color: #f6e3b8;
+  text-align: center;
+}
+.family-inner {
+  display: grid;
+  gap: clamp(28px, 3.6vw, 44px);
+  max-width: 780px;
+  margin: 0 auto;
+}
+.family-group p {
+  margin: 0;
+  font-size: clamp(16.5px, 1.7vw, 22px);
+  line-height: 1.8;
+  text-wrap: balance;
+}
+.family-title {
+  margin: 0 0 8px;
+  color: #f0c674;
+  font-weight: 400;
+  font-size: clamp(23px, 2.5vw, 34px);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.family-group + .family-group::before {
+  content: "";
+  display: block;
+  width: 140px;
+  height: 1px;
+  margin: 0 auto clamp(28px, 3.6vw, 44px);
+  background: linear-gradient(90deg, transparent, #d4a85a, transparent);
+}
+
 @media (max-width: 700px) {
   html[lang='hi'] .hero-copy h1 { font-size: clamp(32px, 10.4vw, 46px) !important; }
   html[lang='hi'] .hero-copy > span { font-size: 20px !important; margin: 2px 0 6px; }
   html[lang='hi'] .invitation-person-name { font-size: clamp(30px, 9vw, 40px) !important; }
   html[lang='hi'] .blessing { font-size: 15px; margin-bottom: 14px; }
 }
+
+/* lines in the family lists break only between names */
+.family-group .nm { white-space: nowrap; }
+
+/* Rangoli loader text: site font, no letter-spacing on Hindi, footer credit as three even lines */
+html[lang] .rl-overlay .rl-tagline {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  opacity: .85;
+}
+html[lang] .rl-overlay .rl-tagline .rl-name:first-child { font-size: 17px; color: #f0c674; }
+html[lang] .rl-overlay .rl-tagline .rl-join { font-size: 1em; opacity: 1; }

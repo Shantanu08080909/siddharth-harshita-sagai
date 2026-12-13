@@ -1,0 +1,29 @@
+/* Phone compatibility: fallbacks for older iPhones (iOS 14 to 15.3) and older
+   Android Chrome / WebView. Current browsers render exactly as before. */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
+.rsvp-contact a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* `inset` shorthand (iOS < 14.5, Chrome < 87): spell out the four sides */
+.rsvp-open:after { top: -40%; right: auto; bottom: -40%; left: -65%; }
+.rl-overlay,
+.rl-overlay .rl-bg,
+.rl-overlay canvas { top: 0; right: 0; bottom: 0; left: 0; }
+
+/* `aspect-ratio` (iOS < 15): reserve the same height another way */
+@supports not (aspect-ratio: 1 / 1) {
+  .story-gallery-portrait::before { content: ""; display: block; padding-top: 133.87%; }
+  .countdown.scene { min-height: calc(100vw * 1672 / 941); }
+}
+
+/* flex `gap` arrived together with `inset` in Safari 14.1 */
+@supports not (inset: 0) {
+  .event-meta > * { margin: 0 18px 8px 0; }
+}
+
+/* `overflow: clip` (iOS < 16, Chrome < 90): stop the page panning sideways
+   without turning <main> into a scroll box, which would break the stacked cards */
+@supports not (overflow: clip) {
+  .events .couple-scene { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+}
