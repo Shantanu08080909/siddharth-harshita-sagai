@@ -134,7 +134,7 @@
   // the round button (bottom right) pauses or resumes it for good.
   var autoBtn = document.querySelector('.auto-scroll');
   var docEl = document.documentElement;
-  var auto = { on: false, userOff: false, pos: 0, last: 0, raf: 0, idle: 0 };
+  var auto = { on: false, userOff: false, pos: 0, last: 0, raf: 0, idle: 0, began: 0 };
   function maxScroll() {
     return Math.max(0, Math.max(docEl.scrollHeight, document.body.scrollHeight) - window.innerHeight);
   }
@@ -150,7 +150,10 @@
     auto.last = now;
     var current = window.pageYOffset || docEl.scrollTop || 0;
     if (Math.abs(current - auto.pos) > 40) auto.pos = current;   // the guest moved the page
-    auto.pos += Math.max(36, window.innerHeight * 0.06) * dt / 1000; // about 50 px a second on a phone
+    var ramp = Math.min(1, (now - (auto.began || now)) / 2500);        // ease in over 2.5 s
+    ramp = ramp * ramp * (3 - 2 * ramp);
+    if (!auto.began) auto.began = now;
+    auto.pos += Math.max(36, window.innerHeight * 0.06) * ramp * dt / 1000; // about 50 px a second on a phone
     var end = maxScroll();
     if (auto.pos >= end - 1) { window.scrollTo(0, end); stopAuto(); return; }
     window.scrollTo(0, auto.pos);
@@ -163,6 +166,7 @@
     auto.on = true;
     auto.pos = window.pageYOffset || docEl.scrollTop || 0;
     auto.last = 0;
+    auto.began = 0;
     docEl.style.scrollBehavior = 'auto';          // the page's smooth scrolling would fight each step
     showAutoState();
     auto.raf = requestAnimationFrame(autoStep);
@@ -196,7 +200,7 @@
       setTimeout(waitForLoader, 300);
       return;
     }
-    auto.idle = setTimeout(function () { startAuto(false); }, 1500);
+    auto.idle = setTimeout(function () { startAuto(false); }, 2500);
   })();
 
   var player = document.querySelector('.music-player');

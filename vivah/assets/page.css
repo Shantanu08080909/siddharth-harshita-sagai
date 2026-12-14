@@ -168,9 +168,9 @@ html[lang] .rl-overlay .rl-tagline .rl-join { font-size: 1em; opacity: 1; }
   opacity: .88;
 }
 .event-card-reception .event-overlay h3 { margin-bottom: 12px; }
-/* no blur or white haze on this card: the dancing couple stays sharp;
+/* only the bottom 20% of this card is blurred: the dancing couple stays sharp;
    a soft light outline keeps the words readable over the picture */
-.event-card-reception .event-progressive-blur { display: none; }
+.event-card-reception .event-progressive-blur { display: block; height: 20%; }
 .event-video-card.event-card-reception { --event-ink: #3f1250; }
 .event-card-reception .event-overlay,
 .event-card-reception .event-overlay > *,
@@ -407,4 +407,22 @@ html[lang='hi'] .invitation.scene .invitation-copy {
 .auto-scroll.paused .as-pause { display: none; }
 @media (max-width: 700px) {
   .auto-scroll { right: 16px; width: 48px; height: 48px; }
+}
+
+/* Loader -> page: draw the page underneath the loader (instead of hiding it) so
+   nothing has to appear all at once when the rangoli bursts, and hold the hero's
+   entrance until then: the names blur in and the temple rises as the loader fades. */
+html.rl-loading body > :not(.rl-overlay) { visibility: visible !important; }
+html.rl-loading .hero-copy > *,
+html.rl-loading .hero.scene .hero-temple {
+  opacity: 0 !important;
+  -webkit-animation: none !important;
+  animation: none !important;
+}
+.hero-copy > .ls-fade-up.ls-fade-up-visible {
+  -webkit-animation: heroTextReveal 1.3s cubic-bezier(.16, 1, .3, 1) calc(var(--fade-up-delay, 0ms) * 2 + 250ms) both;
+  animation: heroTextReveal 1.3s cubic-bezier(.16, 1, .3, 1) calc(var(--fade-up-delay, 0ms) * 2 + 250ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > .ls-fade-up.ls-fade-up-visible { -webkit-animation: none; animation: none; opacity: 1; }
 }
