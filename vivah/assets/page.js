@@ -79,6 +79,29 @@
     heroMotion();
   }
 
+  // couple scene (from the ram-mandir template): as the page scrolls past,
+  // the couple glides down towards the temple door.
+  var coupleScene = document.querySelector('.couple-scene');
+  var coupleQueued = false;
+  function coupleMotion() {
+    coupleQueued = false;
+    if (reduceMotion.matches) { coupleScene.style.setProperty('--couple-y', '0px'); return; }
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var vh = window.innerHeight;
+    var top = coupleScene.getBoundingClientRect().top + y;
+    var pass = clamp01((y + vh - top) / (coupleScene.offsetHeight + vh));
+    var travel = window.innerWidth <= 700 ? 170 : 600;
+    coupleScene.style.setProperty('--couple-y', (pass * travel) + 'px');
+  }
+  function queueCoupleMotion() {
+    if (!coupleQueued) { coupleQueued = true; requestAnimationFrame(coupleMotion); }
+  }
+  if (coupleScene) {
+    window.addEventListener('scroll', queueCoupleMotion, { passive: true });
+    window.addEventListener('resize', queueCoupleMotion);
+    coupleMotion();
+  }
+
   // countdown to the wedding, 22 Feb 2027 8:00 PM IST
   var target = new Date('2027-02-22T20:00:00+05:30').getTime();
   var pad = function (n) { return String(Math.max(0, n)).padStart(2, '0'); };

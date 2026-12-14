@@ -168,13 +168,8 @@ html[lang] .rl-overlay .rl-tagline .rl-join { font-size: 1em; opacity: 1; }
   opacity: .88;
 }
 .event-card-reception .event-overlay h3 { margin-bottom: 12px; }
-.event-card-reception .event-progressive-blur {
-  height: 80%;
-  background: linear-gradient(rgba(255, 249, 238, 0) 0%, rgba(255, 249, 238, .86) 24%, rgba(255, 249, 238, .95) 52%);
-  -webkit-mask-image: linear-gradient(transparent, #000 16%);
-  mask-image: linear-gradient(transparent, #000 16%);
-}
-.event-card-reception .event-overlay { text-shadow: 0 0 10px rgba(255, 249, 238, .95); }
+.event-card-reception .event-progressive-blur { height: 74%; }
+.event-card-reception .event-overlay { text-shadow: 0 0 8px rgba(255, 249, 238, .8); }
 .event-meta .event-label,
 .event-meta .event-note,
 .event-meta .event-contact { flex-basis: 100%; }
@@ -297,4 +292,62 @@ html[lang] .rl-overlay .rl-tagline .rl-join { font-size: 1em; opacity: 1; }
   .ashirwad-pair { grid-template-columns: 1fr; gap: 28px; margin-bottom: 28px; }
   .ashirwad .family-title { font-size: 21px; margin-bottom: 6px; }
   .ashirwad .family-group p { font-size: 15.5px; line-height: 1.75; }
+}
+
+/* Invitation page: centre the text vertically in the artwork's clear ivory area
+   (rows 400-1290 of the 941 x 1672 artwork). The artwork is drawn with `cover`,
+   so its scale is max(width/941, height/1672) and any overflow is cropped equally
+   top and bottom; the paddings below follow that at every screen width.
+   Auto margins centre the text but never push it above the panel if it is taller. */
+html[lang='hi'] .invitation.scene {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-top: calc(max(100vw * 400 / 941, 612px) - (max(100vw * 1672 / 941, 2558px) - 2558px) / 2);
+  padding-bottom: calc(2558px - max(100vw * 1290 / 941, 1974px) + (max(100vw * 1672 / 941, 2558px) - 2558px) / 2);
+}
+html[lang='hi'] .invitation.scene .invitation-copy {
+  margin: auto;
+  padding-top: 0 !important;
+}
+@media (max-width: 700px) {
+  html[lang='hi'] .invitation.scene {
+    padding-top: calc(max(100vw * 400 / 941, 196px) - (max(100vw * 1672 / 941, 820px) - 820px) / 2);
+    padding-bottom: calc(820px - max(100vw * 1290 / 941, 633px) + (max(100vw * 1672 / 941, 820px) - 820px) / 2);
+  }
+}
+
+/* Family credit sits on the temple steps at the foot of the countdown artwork
+   (steps span about 80-90% of the artwork's height) */
+.countdown.scene { position: relative; }
+.countdown .countdown-credit {
+  position: absolute;
+  top: 84.5%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: min(100%, 680px);
+  box-sizing: border-box;
+  padding: 22px 44px;
+  background: radial-gradient(closest-side, rgba(250, 238, 214, .95) 0%, rgba(250, 238, 214, .88) 62%, rgba(250, 238, 214, 0) 100%);
+  text-align: center;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+.countdown .countdown-credit a {
+  color: #5a0f1c;
+  font-size: clamp(19px, 2.7vw, 36px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+.countdown .countdown-credit span {
+  color: #6d2a1a;
+  font-size: clamp(13.5px, 1.75vw, 23px);
+  line-height: 1.5;
+  letter-spacing: 0;
 }
