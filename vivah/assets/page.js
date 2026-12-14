@@ -79,8 +79,8 @@
     heroMotion();
   }
 
-  // countdown to the wedding muhurat, 22 Feb 2027 2:00 PM IST
-  var target = new Date('2027-02-22T14:00:00+05:30').getTime();
+  // countdown to the wedding, 22 Feb 2027 8:00 PM IST
+  var target = new Date('2027-02-22T20:00:00+05:30').getTime();
   var pad = function (n) { return String(Math.max(0, n)).padStart(2, '0'); };
   function tick() {
     var s = Math.max(0, Math.floor((target - Date.now()) / 1000));

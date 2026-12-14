@@ -140,75 +140,6 @@ html[lang='hi'] .hero-copy > span {
   font-size: clamp(24px, 2.4vw, 34px) !important;
   margin: 10px 0 14px;
 }
-/* Story page: the closing paragraph sits inside the ivory arch. The box keeps
-   a fixed height so the photo frame stays on the temple spire. */
-.story.scene .story-panel-copy.story-closing,
-html[lang='hi'] .story.scene .story-panel-copy.story-closing {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: min(620px, 56vw);
-  min-height: 330px;
-  margin: 540px auto 0;
-}
-.story.scene .story-closing .story-body,
-html[lang='hi'] .story.scene .story-closing .story-body {
-  margin: 0;
-  width: 100%;
-  color: #5a1a0e;
-  font-size: 26px;
-  line-height: 1.75;
-  white-space: normal;
-}
-@media (max-width: 700px) {
-  .story.scene .story-panel-copy.story-closing,
-  html[lang='hi'] .story.scene .story-panel-copy.story-closing {
-    width: min(300px, 76vw);
-    min-height: 228px;
-    margin-top: 165px;
-  }
-  .story.scene .story-closing .story-body,
-  html[lang='hi'] .story.scene .story-closing .story-body { font-size: 15.5px; line-height: 1.75; }
-}
-
-/* Family lists: maroon panel continuing the story artwork's border */
-.family.scene {
-  z-index: 1;
-  padding: clamp(52px, 7vw, 100px) 20px clamp(60px, 8vw, 110px);
-  background: radial-gradient(ellipse at 50% 0%, #6d1626 0%, #4a0f1c 55%, #3a0a15 100%);
-  color: #f6e3b8;
-  text-align: center;
-}
-.family-inner {
-  display: grid;
-  gap: clamp(28px, 3.6vw, 44px);
-  max-width: 780px;
-  margin: 0 auto;
-}
-.family-group p {
-  margin: 0;
-  font-size: clamp(16.5px, 1.7vw, 22px);
-  line-height: 1.8;
-  text-wrap: balance;
-}
-.family-title {
-  margin: 0 0 8px;
-  color: #f0c674;
-  font-weight: 400;
-  font-size: clamp(23px, 2.5vw, 34px);
-  line-height: 1.5;
-  letter-spacing: 0;
-}
-.family-group + .family-group::before {
-  content: "";
-  display: block;
-  width: 140px;
-  height: 1px;
-  margin: 0 auto clamp(28px, 3.6vw, 44px);
-  background: linear-gradient(90deg, transparent, #d4a85a, transparent);
-}
-
 @media (max-width: 700px) {
   html[lang='hi'] .hero-copy h1 { font-size: clamp(32px, 10.4vw, 46px) !important; }
   html[lang='hi'] .hero-copy > span { font-size: 20px !important; margin: 2px 0 6px; }
@@ -216,8 +147,6 @@ html[lang='hi'] .story.scene .story-closing .story-body {
   html[lang='hi'] .blessing { font-size: 15px; margin-bottom: 14px; }
 }
 
-/* lines in the family lists break only between names */
-.family-group .nm { white-space: nowrap; }
 
 /* Rangoli loader text: site font, no letter-spacing on Hindi, footer credit as three even lines */
 html[lang] .rl-overlay .rl-tagline {
@@ -229,3 +158,143 @@ html[lang] .rl-overlay .rl-tagline {
 }
 html[lang] .rl-overlay .rl-tagline .rl-name:first-child { font-size: 17px; color: #f0c674; }
 html[lang] .rl-overlay .rl-tagline .rl-join { font-size: 1em; opacity: 1; }
+
+/* बहुभोज card: eyebrow line, venue label, address and contact lines */
+.event-overlay .event-eyebrow {
+  margin: 0 0 4px;
+  color: var(--event-ink, #30291f);
+  font-size: clamp(15px, 1.6vw, 19px);
+  line-height: 1.5;
+  opacity: .88;
+}
+.event-card-reception .event-overlay h3 { margin-bottom: 12px; }
+.event-card-reception .event-progressive-blur {
+  height: 80%;
+  background: linear-gradient(rgba(255, 249, 238, 0) 0%, rgba(255, 249, 238, .86) 24%, rgba(255, 249, 238, .95) 52%);
+  -webkit-mask-image: linear-gradient(transparent, #000 16%);
+  mask-image: linear-gradient(transparent, #000 16%);
+}
+.event-card-reception .event-overlay { text-shadow: 0 0 10px rgba(255, 249, 238, .95); }
+.event-meta .event-label,
+.event-meta .event-note,
+.event-meta .event-contact { flex-basis: 100%; }
+.event-meta .event-label { margin-top: 2px; font-size: .95em; opacity: .9; }
+.event-meta .event-venue { line-height: 1.45; }
+.event-meta .event-note { margin-top: -6px; font-size: .92em; }
+.event-meta .event-contact { margin-top: 4px; font-size: .86em; line-height: 1.55; opacity: .92; }
+.event-meta .event-contact a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .event-card-reception .event-overlay { padding-top: 18px; padding-bottom: 20px; }
+  .event-card-reception .event-overlay h3 { font-size: clamp(40px, 11vw, 56px); margin-bottom: 8px; }
+}
+
+/* ============ आशीर्वाद page: closing request + family lists inside the arch ============
+   The artwork is in three pieces scaled together: the top (Ram emblem, arch), a plain
+   middle band that repeats to fit the text, and the bottom (peacocks, lotus border).
+   Paddings are % of the panel width, so they track the artwork at every size. */
+.ashirwad.scene {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0;
+  background: #4b0f18;
+}
+.ashirwad-panel {
+  position: relative;
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 38.5% 0 29%;
+  background-color: #efe3cc;
+  background-image:
+    url(../all-invite/ram-mandir/resources/assets/generated/story-panel-top.jpg),
+    url(../all-invite/ram-mandir/resources/assets/generated/story-panel-bottom.jpg),
+    url(../all-invite/ram-mandir/resources/assets/generated/story-panel-mid.jpg);
+  background-size: 100% auto, 100% auto, 100% auto;
+  background-position: center top, center bottom, center top;
+  background-repeat: no-repeat, no-repeat, repeat-y;
+}
+.ashirwad-copy {
+  width: 58%;
+  margin: 0 auto;
+  color: #3e1f12;
+  text-align: center;
+}
+.ashirwad-plea {
+  margin: 0 0 clamp(34px, 4vw, 54px);
+  padding: clamp(22px, 2.6vw, 36px) clamp(16px, 2.4vw, 34px);
+  border: 1px solid rgba(160, 108, 36, .45);
+  border-radius: 18px;
+  background: rgba(255, 248, 232, .55);
+  box-shadow: inset 0 0 0 5px rgba(255, 248, 232, .5), inset 0 0 0 6px rgba(160, 108, 36, .22);
+}
+.ashirwad-plea p {
+  margin: 14px 0;
+  color: #6a1420;
+  font-size: clamp(21px, 2.35vw, 31px);
+  line-height: 1.75;
+  text-wrap: balance;
+}
+.ashirwad-ornament {
+  position: relative;
+  display: block;
+  width: min(70%, 260px);
+  height: 12px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, #b07c2c 30%, #b07c2c 70%, transparent) center / 100% 1px no-repeat;
+}
+.ashirwad-ornament::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -5px 0 0 -5px;
+  border: 1px solid #b07c2c;
+  background: #f7ecd6;
+  -webkit-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+.ashirwad-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: clamp(20px, 3vw, 40px);
+  gap: clamp(20px, 3vw, 40px);
+  margin-bottom: clamp(30px, 3.6vw, 46px);
+}
+.ashirwad .family-title {
+  margin: 0 0 10px;
+  color: #8a4b12;
+  font-weight: 400;
+  font-size: clamp(22px, 2.3vw, 31px);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.ashirwad .family-group p {
+  margin: 0;
+  font-size: clamp(16px, 1.55vw, 21px);
+  line-height: 1.8;
+  text-wrap: balance;
+}
+.ashirwad .family-group .nm { white-space: nowrap; }
+.ashirwad .family-group-wide::before {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 1px;
+  margin: 0 auto clamp(26px, 3vw, 40px);
+  background: linear-gradient(90deg, transparent, #b07c2c, transparent);
+}
+@media (max-width: 700px) {
+  /* crop the side borders a little so the text column is wider on phones */
+  .ashirwad-panel {
+    padding: 55% 0 37%;
+    background-size: 125% auto, 125% auto, 125% auto;
+  }
+  .ashirwad-copy { width: 80%; }
+  .ashirwad-plea { max-width: 92%; margin: 0 auto 28px; padding: 18px 12px; border-radius: 14px; }
+  .ashirwad-plea p { margin: 10px 0; font-size: 18.5px; line-height: 1.75; }
+  .ashirwad-pair { grid-template-columns: 1fr; gap: 28px; margin-bottom: 28px; }
+  .ashirwad .family-title { font-size: 21px; margin-bottom: 6px; }
+  .ashirwad .family-group p { font-size: 15.5px; line-height: 1.75; }
+}
