@@ -129,6 +129,76 @@
   }
 
   // music player
+  // auto-scroll: after the loader, the page glides down on its own. A touch,
+  // wheel, key or click pauses it and it carries on after a few quiet seconds;
+  // the round button (bottom right) pauses or resumes it for good.
+  var autoBtn = document.querySelector('.auto-scroll');
+  var docEl = document.documentElement;
+  var auto = { on: false, userOff: false, pos: 0, last: 0, raf: 0, idle: 0 };
+  function maxScroll() {
+    return Math.max(0, Math.max(docEl.scrollHeight, document.body.scrollHeight) - window.innerHeight);
+  }
+  function showAutoState() {
+    if (!autoBtn) return;
+    if (auto.on) autoBtn.classList.remove('paused'); else autoBtn.classList.add('paused');
+    autoBtn.setAttribute('aria-pressed', auto.on ? 'true' : 'false');
+    autoBtn.setAttribute('aria-label', auto.on ? 'स्वतः स्क्रॉल रोकें' : 'स्वतः स्क्रॉल चलाएँ');
+  }
+  function autoStep(now) {
+    if (!auto.on) return;
+    var dt = auto.last ? Math.min(64, now - auto.last) : 16;
+    auto.last = now;
+    var current = window.pageYOffset || docEl.scrollTop || 0;
+    if (Math.abs(current - auto.pos) > 40) auto.pos = current;   // the guest moved the page
+    auto.pos += Math.max(36, window.innerHeight * 0.06) * dt / 1000; // about 50 px a second on a phone
+    var end = maxScroll();
+    if (auto.pos >= end - 1) { window.scrollTo(0, end); stopAuto(); return; }
+    window.scrollTo(0, auto.pos);
+    auto.raf = requestAnimationFrame(autoStep);
+  }
+  function startAuto(byGuest) {
+    if (auto.on || auto.userOff) return;
+    if (!byGuest && reduceMotion.matches) return;
+    if ((window.pageYOffset || 0) >= maxScroll() - 2) return;
+    auto.on = true;
+    auto.pos = window.pageYOffset || docEl.scrollTop || 0;
+    auto.last = 0;
+    docEl.style.scrollBehavior = 'auto';          // the page's smooth scrolling would fight each step
+    showAutoState();
+    auto.raf = requestAnimationFrame(autoStep);
+  }
+  function stopAuto() {
+    auto.on = false;
+    cancelAnimationFrame(auto.raf);
+    docEl.style.scrollBehavior = '';
+    showAutoState();
+  }
+  function guestActivity(e) {
+    if (e && e.target && e.target.closest && e.target.closest('.auto-scroll')) return;
+    if (auto.on) stopAuto();
+    clearTimeout(auto.idle);
+    if (!auto.userOff) auto.idle = setTimeout(function () { startAuto(false); }, 6000);
+  }
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (name) {
+    window.addEventListener(name, guestActivity, { passive: true });
+  });
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () {
+      clearTimeout(auto.idle);
+      if (auto.on) { auto.userOff = true; stopAuto(); return; }
+      auto.userOff = false;
+      if ((window.pageYOffset || 0) >= maxScroll() - 2) window.scrollTo(0, 0);
+      startAuto(true);
+    });
+  }
+  (function waitForLoader() {
+    if (docEl.classList.contains('rl-loading') || document.querySelector('.rl-overlay')) {
+      setTimeout(waitForLoader, 300);
+      return;
+    }
+    auto.idle = setTimeout(function () { startAuto(false); }, 1500);
+  })();
+
   var player = document.querySelector('.music-player');
   if (player) {
     var audio = player.querySelector('audio');

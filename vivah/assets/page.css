@@ -168,8 +168,18 @@ html[lang] .rl-overlay .rl-tagline .rl-join { font-size: 1em; opacity: 1; }
   opacity: .88;
 }
 .event-card-reception .event-overlay h3 { margin-bottom: 12px; }
-.event-card-reception .event-progressive-blur { height: 74%; }
-.event-card-reception .event-overlay { text-shadow: 0 0 8px rgba(255, 249, 238, .8); }
+/* no blur or white haze on this card: the dancing couple stays sharp;
+   a soft light outline keeps the words readable over the picture */
+.event-card-reception .event-progressive-blur { display: none; }
+.event-video-card.event-card-reception { --event-ink: #3f1250; }
+.event-card-reception .event-overlay,
+.event-card-reception .event-overlay > *,
+.event-card-reception .event-overlay .event-meta > * {
+  text-shadow:
+    0 0 1px #fffaf0, 0 0 2px #fffaf0, 0 0 3px #fffaf0, 0 0 5px #fffaf0,
+    0 0 9px rgba(255, 250, 240, .95), 0 0 16px rgba(255, 250, 240, .85);
+}
+.event-card-reception .event-overlay .event-meta { font-weight: 700; }
 .event-meta .event-label,
 .event-meta .event-note,
 .event-meta .event-contact { flex-basis: 100%; }
@@ -328,26 +338,73 @@ html[lang='hi'] .invitation.scene .invitation-copy {
   display: grid;
   justify-items: center;
   gap: 2px;
-  width: min(100%, 680px);
+  width: max-content;
+  max-width: 92%;
   box-sizing: border-box;
-  padding: 22px 44px;
-  background: radial-gradient(closest-side, rgba(250, 238, 214, .95) 0%, rgba(250, 238, 214, .88) 62%, rgba(250, 238, 214, 0) 100%);
+  padding: 12px 28px 13px;
+  border: 1.5px solid #d4a85a;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #7c1828 0%, #5a0f1c 100%);
+  box-shadow: 0 12px 30px rgba(58, 8, 16, .38), inset 0 0 0 4px rgba(244, 217, 156, .16);
   text-align: center;
   -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
 }
 .countdown .countdown-credit a {
-  color: #5a0f1c;
+  color: #f6d27a;
   font-size: clamp(19px, 2.7vw, 36px);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.45;
   letter-spacing: 0;
   text-transform: none;
   text-decoration: none;
 }
 .countdown .countdown-credit span {
-  color: #6d2a1a;
+  color: #fbeed2;
+  font-weight: 700;
   font-size: clamp(13.5px, 1.75vw, 23px);
   line-height: 1.5;
   letter-spacing: 0;
+}
+
+/* RSVP: full contact details under the WhatsApp button */
+.rsvp-card div.rsvp-contact {
+  display: block;
+  max-width: 520px;
+  margin: 16px auto 0;
+  padding: 10px 18px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.rsvp-card div.rsvp-contact p { margin: 0; }
+.rsvp-card div.rsvp-contact b { color: #5a1a0e; font-weight: 700; }
+@media (max-width: 360px) {
+  .rsvp-card div.rsvp-contact { font-size: 13px; padding: 8px 12px; }
+}
+
+/* auto-scroll button, bottom right, styled like the music button */
+.auto-scroll {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .62);
+  border-radius: 50%;
+  color: #fff;
+  background: #d9b97a;
+  box-shadow: 0 10px 28px rgba(35, 15, 8, .28);
+  cursor: pointer;
+}
+.auto-scroll svg { width: 22px; height: 22px; fill: currentColor; }
+.auto-scroll .as-play { display: none; }
+.auto-scroll.paused .as-play { display: block; }
+.auto-scroll.paused .as-pause { display: none; }
+@media (max-width: 700px) {
+  .auto-scroll { right: 16px; width: 48px; height: 48px; }
 }
